@@ -166,7 +166,12 @@ static void ARMCII_Parse_library_version(char * library_version, enum ARMCII_MPI
 }
 
 int activate_offload(){
-    ARMCII_GLOBAL_STATE.enable_offload_DPU = ARMCII_GLOBAL_STATE.dpu_offload_backup & 1;
+    if (ARMCII_GLOBAL_STATE.dpu_offload_backup == 1){
+        ARMCII_GLOBAL_STATE.enable_offload_DPU = 1;
+    }else{
+        ARMCII_GLOBAL_STATE.enable_offload_DPU = 0;
+    }
+    //ARMCII_GLOBAL_STATE.enable_offload_DPU = ARMCII_GLOBAL_STATE.dpu_offload_backup & 1;
     return 0;
 }
 

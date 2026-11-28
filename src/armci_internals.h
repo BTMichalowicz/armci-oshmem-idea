@@ -239,4 +239,22 @@ void ARMCII_Buf_acc_scale(void *buf_in, void *buf_out, int size, int datatype, v
 int ARMCII_Is_win_unified(MPI_Win win);
 void ARMCII_Sync(void);
 
+
+#define PRINT_DBG 1
+
+#ifdef PRINT_DBG
+#define DEBUG_PRINT(fmt, args...)                   \
+    do {                                            \
+        fflush(stdout); fflush(stderr);             \
+        int rank;                                   \
+        MPI_Comm_rank(MPI_COMM_WORLD, &rank);       \
+        fprintf(stderr, "[rank_%d] [%s][%s:%d] "fmt,\
+            ##args);                                \
+        fflush(stdout); fflush(stderr);             \
+    } while (0);                                    \
+
+#else
+#define DEBUG_PRINT(...);                           
+#endif
+
 #endif /* HAVE_ARMCI_INTERNALS_H */
