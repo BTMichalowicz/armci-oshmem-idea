@@ -254,7 +254,7 @@ void ARMCII_Sync(void);
     } while (0);                                    \
 
 #else
-#define DEBUG_PRINT(...);                           
+#define DEBUG_PRINT(...)
 #endif
 
 #endif /* HAVE_ARMCI_INTERNALS_H */

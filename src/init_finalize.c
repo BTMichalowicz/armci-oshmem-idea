@@ -171,7 +171,6 @@ int activate_offload(){
     }else{
         ARMCII_GLOBAL_STATE.enable_offload_DPU = 0;
     }
-    //ARMCII_GLOBAL_STATE.enable_offload_DPU = ARMCII_GLOBAL_STATE.dpu_offload_backup & 1;
     return 0;
 }
 
