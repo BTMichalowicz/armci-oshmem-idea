@@ -411,9 +411,9 @@ void gmr_destroy(gmr_t *mreg, ARMCI_Group *group) {
   /* Destroy the window and free all buffers */
   MPI_Win_free(&mreg->window);
 
-  if (ARMCII_GLOBAL_STATE.enable_offload_DPU){ /* TODO: Reimplement! */
-      remove_Win_from_MPI_Queue(mreg->win_buf, mreg->window, mreg->win_size);
-  }
+//  if (ARMCII_GLOBAL_STATE.enable_offload_DPU){ /* TODO: Reimplement! */
+//      remove_Win_from_MPI_Queue(mreg->win_buf, mreg->window, mreg->win_size);
+//  }
 
   if (ARMCII_GLOBAL_STATE.use_win_allocate == 0) {
     if (mreg->slices[world_me].base != NULL) {
