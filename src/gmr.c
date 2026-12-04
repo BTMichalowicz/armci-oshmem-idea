@@ -207,7 +207,7 @@ gmr_t *gmr_create(gmr_size_t local_size, void **base_ptrs, ARMCI_Group *group) {
       mreg->win_buf = alloc_slices[alloc_me].base;
 //      if (ARMCII_GLOBAL_STATE.enable_offload_DPU){
 //          DEBUG_PRINT("Heading to queue exchange\n");
-          reg_and_exch_queue_MPI(mreg->win_buf, mreg->window, local_size);
+          reg_and_exch_queue_MPI_v2(mreg->win_buf, mreg->window, local_size);
 //      }
 
       if (local_size == 0) {
